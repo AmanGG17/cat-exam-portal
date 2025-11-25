@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CAT Mock Exam Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CAT Mock Exam Portal</h1>
+      <div class="meta">3 Sections · Unique paper each run · +3 / -1 marking</div>
+    </header>
+
+    <main id="app">
+      <div id="lobby" class="card">
+        <h2>Start Mock Test</h2>
+        <p>This mock follows CAT-like pattern with three sections in order: VARC, DILR, QA.</p>
+        <div class="controls">
+          <label>Choose duration per section: <select id="duration-select">
+            <option value="40">40 min (default)</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+          </select></label>
+          <button id="start-btn" class="btn primary">Generate & Start Test</button>
+        </div>
+        <div class="note">Questions are algorithmically generated to match style and difficulty. Percentile estimate is approximate.</div>
+      </div>
+
+      <div id="exam" class="hidden">
+        <div class="exam-header">
+          <div><strong id="section-title"></strong></div>
+          <div class="timer">Time: <span id="timer">00:00</span></div>
+        </div>
+
+        <div class="exam-body">
+          <aside class="sidebar card">
+            <h3>Sections</h3>
+            <ol id="section-list"></ol>
+            <h3>Summary</h3>
+            <div id="summary"></div>
+            <div class="exam-controls">
+              <button id="pause-btn" class="btn">Pause</button>
+              <button id="next-section-btn" class="btn">Go to Next Section</button>
+              <button id="submit-btn" class="btn danger">Submit Exam</button>
+            </div>
+          </aside>
+
+          <section class="question-area card">
+            <div id="question-container"></div>
+            <div class="nav-row">
+              <button id="prev-q" class="btn">Previous</button>
+              <button id="mark-review" class="btn">Mark for Review</button>
+              <button id="next-q" class="btn">Next</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="results" class="hidden card">
+        <h2>Exam Analysis</h2>
+        <div id="results-summary"></div>
+        <div id="results-details"></div>
+        <div class="controls">
+          <button id="download-report" class="btn">Download Report (JSON)</button>
+          <button id="retake-btn" class="btn primary">Retake (new paper)</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <small>Built for mock practice. Percentile estimate uses a simple mapping from raw score to percentile.</small>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
